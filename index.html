@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-World Engineering at Berkeley</title>
+<meta name="description" content="Off-World Engineering at Berkeley: a UC Berkeley student group building lunar surface systems, ISRU, and in-space manufacturing hardware.">
+<link rel="icon" href="images/favicon.png">
+<style>
+  /* ---------- Brand colors ---------- */
+  :root {
+    --navy: #1F2A6B;
+    --gold: #FFC72C;
+    --bg: #0A0A0C;
+    --panel: #16171B;
+    --text: #F4F4F0;
+    --muted: #9A9CA3;
+    --line: #26282E;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: 0.2em; font-size: 15px; }
+  .brand img { height: 26px; width: auto; }
+  nav { display: flex; gap: 28px; }
+  nav a { text-decoration: none; text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav { display: none; } }
+
+  /* ---------- Shared type ---------- */
+  section { padding: 112px 0; border-bottom: 1px solid var(--line); }
+  .label {
+    display: inline-block;
+    color: var(--gold);
+    text-transform: uppercase; letter-spacing: 0.25em; font-size: 12px; font-weight: 700;
+    margin-bottom: 18px;
+  }
+  h1, h2, h3 { text-transform: uppercase; font-weight: 700; margin: 0; }
+  h1 { font-size: clamp(36px, 6vw, 68px); letter-spacing: 0.06em; line-height: 1.08; }
+  h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: 0.08em; line-height: 1.15; margin-bottom: 28px; }
+  h3 { font-size: 15px; letter-spacing: 0.2em; margin-bottom: 12px; }
+  p { margin: 0; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 680px; }
+
+  .btn {
+    display: inline-block; text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.2em; font-size: 13px; font-weight: 700;
+    padding: 16px 30px; border: 1px solid var(--text);
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: var(--text); color: var(--bg); }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .btn.gold:hover { background: transparent; color: var(--gold); }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 96px 0 112px;
+    background: radial-gradient(ellipse 80% 70% at 75% 40%, rgba(31,42,107,0.55), transparent 70%);
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { margin-bottom: 28px; }
+  .hero-logo { width: 100%; max-width: 460px; justify-self: center; }
+  .status {
+    margin-top: 44px; padding-left: 16px; border-left: 2px solid var(--gold);
+    color: var(--muted); font-size: 15px; max-width: 560px;
+  }
+  @media (max-width: 860px) {
+    .hero { padding-top: 56px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-logo { max-width: 280px; order: -1; justify-self: start; }
+  }
+
+  /* ---------- Objectives (bullets appear as you scroll) ---------- */
+  .objectives { height: 220vh; padding: 0; position: relative; }
+  .obj-stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background:
+      radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1px 1px at 28% 64%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 47% 14%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 66% 38%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 83% 18%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 91% 52%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 6% 48%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 58% 70%, rgba(255,255,255,.35), transparent 60%),
+      var(--bg);
+  }
+  .obj-stage .obj-content { position: relative; z-index: 2; padding-top: calc(64px + 9vh); }
+  .obj-list { list-style: none; margin: 8px 0 0; padding: 0; max-width: 720px; }
+  .obj-list li {
+    position: relative; padding: 0 0 0 34px; margin-bottom: 20px;
+    font-size: 20px; line-height: 1.45;
+    text-shadow: 0 2px 16px rgba(0,0,0,.9);
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .obj-list li::before {
+    content: ""; position: absolute; left: 2px; top: 10px; width: 9px; height: 9px;
+    background: var(--gold); transform: rotate(45deg);
+  }
+  .obj-list li.in { opacity: 1; transform: none; }
+  @media (max-width: 600px) {
+    .obj-list li { font-size: 17px; margin-bottom: 18px; padding-left: 28px; }
+    .obj-list li::before { top: 8px; }
+    .obj-stage .obj-content { padding-top: calc(64px + 5vh); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .objectives { height: auto; }
+    .obj-stage { position: relative; height: auto; min-height: 100vh; }
+    .obj-list li { opacity: 1; transform: none; transition: none; }
+  }
+  body.editing .objectives { height: auto; }
+  body.editing .obj-stage { position: relative; height: auto; min-height: 100vh; }
+  body.editing .obj-list li { opacity: 1; transform: none; }
+
+  /* ---------- Project ---------- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 32px 28px; }
+  .timeline li::before { content: ""; position: absolute; left: -5px; top: 8px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--gold); transform: rotate(45deg); }
+  .timeline li:first-child::before { background: var(--gold); }
+  .timeline .when { display: block; text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; color: var(--gold); margin-bottom: 4px; }
+  .timeline .what { color: var(--muted); }
+  .also { margin-top: 40px; color: var(--muted); }
+  .also .label { display: block; margin-bottom: 8px; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 48px; } }
+
+  /* ---------- Team ---------- */
+  .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 48px; }
+  .member { background: var(--panel); padding: 28px; }
+  .member .name { font-size: 19px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .member .role { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; display: block; }
+  .member-email { display: inline-block; margin-top: 14px; color: var(--gold); font-size: 14px; text-decoration: none; word-break: break-all; }
+  .member-email:hover { text-decoration: underline; }
+
+  /* ---------- Join ---------- */
+  .join { text-align: center; border-bottom: none; }
+  .join .lead { margin: 0 auto; }
+  .join .btns { justify-content: center; }
+  .rover { width: 220px; margin: 0 auto 48px; opacity: 0.9; }
+  .contact { margin-top: 48px; }
+  .contact .label { display: block; margin-bottom: 8px; }
+  .contact a { font-size: 20px; text-decoration: none; letter-spacing: 0.04em; word-break: break-all; }
+  .contact a:hover { color: var(--gold); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding: 72px 0; }
+    .card { padding: 32px 24px; }
+    .btn { padding: 14px 22px; }
+  }
+
+  /* ---------- Edit mode (only visible with ?edit in the address) ---------- */
+  .edit-bar { display: none; }
+  body.editing .edit-bar {
+    display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100;
+    background: #1d1f26; border: 1px solid var(--gold); padding: 16px 18px;
+    font-size: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); max-width: 760px; margin: 0 auto;
+  }
+  .edit-bar .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .edit-bar button {
+    font: inherit; font-weight: 700; padding: 8px 14px; cursor: pointer;
+    background: var(--gold); color: var(--bg); border: 0;
+  }
+  .edit-bar button.ghost { background: transparent; color: var(--text); border: 1px solid var(--muted); }
+  .edit-bar .hint { color: var(--muted); flex: 1 1 260px; }
+  .edit-bar details { margin-top: 12px; }
+  .edit-bar summary { cursor: pointer; color: var(--gold); }
+  .edit-bar label { display: block; margin-top: 8px; color: var(--muted); }
+  .edit-bar input { width: 100%; font: inherit; padding: 6px 8px; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+  body.editing [data-k] { outline: 1px dashed rgba(255,199,44,0.45); outline-offset: 3px; cursor: text; }
+  body.editing [data-k]:focus { outline: 2px solid var(--gold); }
+  body.editing { padding-bottom: 220px; }
+  body.editing .hidden-link { display: inline-block !important; opacity: 0.45; }
+  .hidden-link { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div class="edit-bar" id="editBar">
+  <div class="row">
+    <span class="hint"><strong>Edit mode.</strong> Click any outlined text and type. Changes are kept in this browser until you save.</span>
+    <button id="saveBtn">Save content.js</button>
+    <button class="ghost" id="resetBtn">Discard changes</button>
+  </div>
+  <details>
+    <summary>Links and emails (form, Instagram, LinkedIn, club and officer emails)</summary>
+    <div id="linkFields"></div>
+  </details>
+</div>
+
+<!-- All website text is in content.js -->
+<script src="content.js"></script>
+<script>
+(function () {
+  var EDIT = /[?&]edit\b/.test(location.search);
+  var DRAFT_KEY = "owe-site-draft";
+  var S = window.SITE;
+
+  if (EDIT) {
+    try {
+      var saved = localStorage.getItem(DRAFT_KEY);
+      // ignore drafts saved before the page layout changed
+      if (saved) { var d = JSON.parse(saved); if (d.about && d.about.objectives && !d.companies) S = d; }
+    } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function get(path) {
+    return path.split(".").reduce(function (o, k) { return o == null ? "" : o[k]; }, S);
+  }
+  function set(path, value) {
+    var keys = path.split("."), o = S;
+    for (var i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    o[keys[keys.length - 1]] = value;
+  }
+  // t("hero.title", "h1", "class") -> editable text element
+  function t(path, tag, cls) {
+    tag = tag || "span";
+    return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-k="' + path + '">' + esc(get(path)) + "</" + tag + ">";
+  }
+  function linkBtn(urlKey, textPath, cls, fallback) {
+    var url = S.links[urlKey];
+    var href = url ? (urlKey === "email" ? "mailto:" + url : url) : (fallback || "#");
+    var hide = !url && !fallback ? " hidden-link" : "";
+    var ext = url && urlKey !== "email" ? ' target="_blank" rel="noopener"' : "";
+    return '<a class="btn ' + (cls || "") + hide + '" href="' + esc(href) + '"' + ext + ">" + t(textPath) + "</a>";
+  }
+
+  function render() {
+    var h = "";
+
+    h += '<header><div class="wrap">' +
+      '<a class="brand" href="#top"><img src="images/rover-white-on-dark.png" alt="">OWEB</a>' +
+      "<nav>" +
+        '<a href="#about">' + t("nav.about") + "</a>" +
+        '<a href="#project">' + t("nav.project") + "</a>" +
+        '<a href="#team">' + t("nav.team") + "</a>" +
+        '<a href="#join">' + t("nav.join") + "</a>" +
+      "</nav></div></header>";
+
+    h += '<section class="hero" id="top"><div class="wrap"><div>' +
+      t("hero.eyebrow", "span", "label") +
+      t("hero.title", "h1") +
+      t("hero.text", "p", "lead") +
+      '<div class="btns">' +
+        linkBtn("interestForm", "hero.joinButton", "gold", "#join") +
+        '<a class="btn" href="#project">' + t("hero.projectButton") + "</a>" +
+      "</div>" +
+      t("hero.status", "p", "status") +
+      '</div><img class="hero-logo" src="images/logo-full-white-on-dark.png" alt="Off-World Engineering at Berkeley logo"></div></section>';
+
+    h += '<section class="objectives" id="about"><div class="obj-stage">' +
+      '<div class="wrap obj-content">' + t("about.title", "h2") +
+      '<ul class="obj-list">' +
+      S.about.objectives.map(function (o, i) { return t("about.objectives." + i, "li"); }).join("") +
+      "</ul></div></div></section>";
+
+    h += '<section id="project"><div class="wrap split"><div>' +
+      t("project.label", "span", "label") + t("project.title", "h2") + t("project.text", "p", "lead") +
+      '<div class="also">' + t("project.alsoLabel", "span", "label") + t("project.also", "p") + "</div>" +
+      "</div><div>" +
+      t("project.timelineLabel", "span", "label") +
+      '<ul class="timeline">' +
+      S.project.timeline.map(function (x, i) {
+        return "<li>" + t("project.timeline." + i + ".when", "span", "when") + t("project.timeline." + i + ".what", "span", "what") + "</li>";
+      }).join("") +
+      "</ul></div></div></section>";
+
+    h += '<section id="team"><div class="wrap">' +
+      t("team.label", "span", "label") + t("team.title", "h2") + t("team.text", "p", "lead") +
+      '<div class="members">' +
+      S.team.members.map(function (m, i) {
+        return '<div class="member">' + t("team.members." + i + ".name", "span", "name") + t("team.members." + i + ".role", "span", "role") +
+          (m.email ? '<a class="member-email" href="mailto:' + esc(m.email) + '">' + esc(m.email) + "</a>" : "") + "</div>";
+      }).join("") +
+      "</div></div></section>";
+
+    h += '<section class="join" id="join"><div class="wrap">' +
+      '<img class="rover" src="images/rover-white-on-dark.png" alt="">' +
+      t("join.label", "span", "label") + t("join.title", "h2") + t("join.text", "p", "lead") +
+      '<div class="btns">' +
+        linkBtn("interestForm", "join.formButton", "gold") +
+        linkBtn("instagram", "join.instagramButton") +
+        linkBtn("linkedin", "join.linkedinButton") +
+      "</div>" +
+      (S.links.email ?
+        '<p class="contact">' + t("join.emailLabel", "span", "label") +
+        '<a href="mailto:' + esc(S.links.email) + '">' + esc(S.links.email) + "</a></p>" : "") +
+      "</div></section>";
+
+    h += '<footer><div class="wrap">' + t("footer.text") +
+      "<span>&copy; " + new Date().getFullYear() + "</span></div></footer>";
+
+    document.getElementById("app").innerHTML = h;
+    if (EDIT) enableEditing();
+    onScroll();
+  }
+
+  // ---------- Scroll: reveal objectives one by one ----------
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticking = false;
+  function onScroll() {
+    var sec = document.querySelector(".objectives");
+    if (!sec) return;
+    var items = sec.querySelectorAll(".obj-list li");
+    var vh = window.innerHeight;
+    if (reduceMotion || EDIT) {
+      for (var j = 0; j < items.length; j++) items[j].classList.add("in");
+      return;
+    }
+    var r = sec.getBoundingClientRect();
+    var total = sec.offsetHeight - vh;
+    // starts as the section enters the screen, finishes near the end of the pinned scroll
+    var p = Math.min(1, Math.max(0, (vh - r.top) / (total + vh * 0.6)));
+    for (var i = 0; i < items.length; i++) {
+      var at = 0.32 + i * (0.5 / items.length);
+      items[i].classList.toggle("in", p >= at);
+    }
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  // ---------- Edit mode ----------
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function enableEditing() {
+    document.body.classList.add("editing");
+    var els = document.querySelectorAll("[data-k]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      try { el.contentEditable = "plaintext-only"; } catch (e) { el.contentEditable = "true"; }
+      if (el.contentEditable !== "plaintext-only") el.contentEditable = "true";
+      el.addEventListener("input", function () {
+        set(this.getAttribute("data-k"), this.textContent.replace(/\s+/g, " ").trim());
+        saveDraft();
+      });
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
+    }
+  }
+
+  if (EDIT) {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a && !e.target.closest(".edit-bar")) e.preventDefault();
+    });
+
+    var lf = document.getElementById("linkFields");
+    Object.keys(S.links).forEach(function (k) {
+      var lab = document.createElement("label");
+      lab.textContent = k;
+      var inp = document.createElement("input");
+      inp.value = S.links[k];
+      inp.placeholder = k === "email" ? "name@example.com" : "https://...";
+      inp.addEventListener("change", function () { S.links[k] = inp.value.trim(); saveDraft(); render(); });
+      lab.appendChild(inp);
+      lf.appendChild(lab);
+    });
+    S.team.members.forEach(function (m, i) {
+      var lab = document.createElement("label");
+      lab.textContent = "Email for " + m.role;
+      var inp = document.createElement("input");
+      inp.value = m.email || "";
+      inp.placeholder = "leave empty to hide";
+      inp.addEventListener("change", function () { S.team.members[i].email = inp.value.trim(); saveDraft(); render(); });
+      lab.appendChild(inp);
+      lf.appendChild(lab);
+    });
+
+    document.getElementById("saveBtn").onclick = function () {
+      var header =
+        "/*\n  ALL THE WORDS ON THE WEBSITE LIVE IN THIS FILE.\n\n" +
+        "  Two ways to edit:\n" +
+        "  1. Easiest: open index.html in a browser with ?edit at the end of the address\n" +
+        "     (for example index.html?edit), click any text, type, then press\n" +
+        "     \"Save content.js\" and replace this file with the downloaded one.\n" +
+        "  2. By hand: change the text between the double quotes below.\n" +
+        "     Rules: keep the quotes, keep the comma at the end of each line,\n" +
+        "     and if you need a double quote inside text, write \\\" instead.\n\n" +
+        "  Leave a link as \"\" (empty) to hide that button.\n*/\n";
+      var body = header + "window.SITE = " + JSON.stringify(S, null, 2) + ";\n";
+      var blob = new Blob([body], { type: "text/javascript" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "content.js";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    document.getElementById("resetBtn").onclick = function () {
+      if (!confirm("Discard all unsaved edits and go back to content.js?")) return;
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      location.reload();
+    };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
